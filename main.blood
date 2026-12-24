@@ -1,0 +1,8 @@
+namespace yq_blood
+pub fn main() needs { std.sys.Stdio, std.sys.Env, std.sys.Fs } fails { std.sys.IoError } {
+    let a = std.os.args()
+    let key = if a.len() > 0 { a[0] } else { "gold" }
+    let data = std.sys.Fs.read_text("data.yaml") ?? "gold: 58650\nset: 1453\n"
+    for line in data.lines() { if line.starts_with(key) { std.sys.Stdio.write_out("${line}\n")? } }
+}
+test "yaml" { assert "gold: 1".starts_with("gold") }
